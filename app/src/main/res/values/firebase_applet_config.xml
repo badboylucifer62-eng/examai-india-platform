@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-govtexam-ed25b3ad-b5dd-44ed-8263-af1eeb5e91df</string>
+    <string name="recaptcha_site_key" translatable="false">6Lf0GjMuAAAAAFZM8epMmLkf38cCu3gBYED6bqom</string>
+</resources>

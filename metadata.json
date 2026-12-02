@@ -1,0 +1,6 @@
+{
+  "name": "GovtExam Academy",
+  "description": "Indian Government Competitive Exams Preparation Platform with interactive mock tests, structured study materials, daily current affairs, previous year papers, smart study planner, AI personal tutor, job notifications, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

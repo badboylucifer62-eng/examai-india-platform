@@ -1,0 +1,473 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Authorized administrator marker document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or admin profile with exam preparation preferences and aggregate metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "targetExam": { "type": "string" },
+        "dailyTargetHours": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "totalLessonsCompleted": { "type": "integer" },
+        "totalTestsTaken": { "type": "integer" },
+        "averageAccuracy": { "type": "number" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "targetExam",
+        "dailyTargetHours",
+        "streakDays",
+        "totalLessonsCompleted",
+        "totalTestsTaken",
+        "averageAccuracy",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed mock test score record with negative marking calculation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "examCategory": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "accuracyPercent": { "type": "number" },
+        "timeTakenSeconds": { "type": "integer" },
+        "weakSubject": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "testId",
+        "testTitle",
+        "examCategory",
+        "score",
+        "maxScore",
+        "correctCount",
+        "wrongCount",
+        "unansweredCount",
+        "accuracyPercent",
+        "timeTakenSeconds",
+        "weakSubject",
+        "createdAt"
+      ]
+    },
+    "BookmarkedQuestion": {
+      "title": "BookmarkedQuestion",
+      "description": "A question saved by the student for revision.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "subject": { "type": "string" },
+        "examName": { "type": "string" },
+        "questionText": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "subject",
+        "examName",
+        "questionText",
+        "options",
+        "correctIndex",
+        "explanation",
+        "createdAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Weekly study schedule task in the smart study planner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "examName": { "type": "string" },
+        "dayOfWeek": { "type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "examName",
+        "dayOfWeek",
+        "durationMinutes",
+        "completed",
+        "priority",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Tracks completed study material chapters per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "chapterTitle", "completed", "updatedAt"]
+    },
+    "ExamCatalogItem": {
+      "title": "ExamCatalogItem",
+      "description": "Competitive exam definition managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "conductingBody": { "type": "string" },
+        "stages": { "type": "string" },
+        "negativeMarkingDesc": { "type": "string" },
+        "positiveMarks": { "type": "number" },
+        "negativeMarks": { "type": "number" },
+        "officialUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "conductingBody",
+        "stages",
+        "negativeMarkingDesc",
+        "positiveMarks",
+        "negativeMarks",
+        "officialUrl",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyMaterialItem": {
+      "title": "StudyMaterialItem",
+      "description": "Subject chapter notes, worked example, and practice question.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyNotes": { "type": "string" },
+        "exampleProblem": { "type": "string" },
+        "practiceQuestion": { "type": "string" },
+        "practiceOptions": { "type": "array" },
+        "practiceCorrectIndex": { "type": "integer" },
+        "practiceExplanation": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "subject",
+        "chapterTitle",
+        "summary",
+        "keyNotes",
+        "exampleProblem",
+        "practiceQuestion",
+        "practiceOptions",
+        "practiceCorrectIndex",
+        "practiceExplanation",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MockTestItem": {
+      "title": "MockTestItem",
+      "description": "Online mock test configuration.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "examName": { "type": "string" },
+        "category": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "positiveMarks": { "type": "number" },
+        "negativeMarks": { "type": "number" },
+        "description": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "examName",
+        "category",
+        "durationMinutes",
+        "positiveMarks",
+        "negativeMarks",
+        "description",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionItem": {
+      "title": "QuestionItem",
+      "description": "MCQ question for mock tests and previous year question papers.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "subject": { "type": "string" },
+        "examName": { "type": "string" },
+        "questionText": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "year": { "type": "integer" },
+        "pyq": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "testId",
+        "subject",
+        "examName",
+        "questionText",
+        "options",
+        "correctIndex",
+        "explanation",
+        "year",
+        "pyq",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CurrentAffairsItem": {
+      "title": "CurrentAffairsItem",
+      "description": "Daily current affairs digest with source attribution and quiz.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "summary": { "type": "string" },
+        "keyPoints": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "quizQuestion": { "type": "string" },
+        "quizOptions": { "type": "array" },
+        "quizCorrectIndex": { "type": "integer" },
+        "quizExplanation": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "keyPoints",
+        "publishedDate",
+        "sourceName",
+        "sourceUrl",
+        "quizQuestion",
+        "quizOptions",
+        "quizCorrectIndex",
+        "quizExplanation",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Government recruitment notification, admit card, exam schedule, or result link.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "organization": { "type": "string" },
+        "examName": { "type": "string" },
+        "category": { "type": "string" },
+        "statusText": { "type": "string" },
+        "applicationStart": { "type": "string" },
+        "applicationEnd": { "type": "string" },
+        "examDateText": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "organization",
+        "examName",
+        "category",
+        "statusText",
+        "applicationStart",
+        "applicationEnd",
+        "examDateText",
+        "officialUrl",
+        "published",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TutorChatSession": {
+      "title": "TutorChatSession",
+      "description": "Persisted AI Personal Tutor conversation metadata with pin-to-top flag.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "previewText": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["ENGLISH", "TELUGU", "HINDI"] },
+        "targetExam": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "previewText",
+        "pinned",
+        "language",
+        "targetExam",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TutorSavedMessage": {
+      "title": "TutorSavedMessage",
+      "description": "Individual student prompt or AI Tutor reply inside a persisted chat session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "fromUser": { "type": "boolean" },
+        "text": { "type": "string" },
+        "language": { "type": "string", "enum": ["ENGLISH", "TELUGU", "HINDI"] },
+        "thoughtSummary": { "type": "string" },
+        "responseTimeMs": { "type": "integer" },
+        "mcqsJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "chatId",
+        "fromUser",
+        "text",
+        "language",
+        "thoughtSummary",
+        "responseTimeMs",
+        "mcqsJson",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Authorized admin UID registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student and admin profile documents."
+    },
+    "/users/{userId}/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Completed mock test scores for a student."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/BookmarkedQuestion" },
+      "description": "Bookmarked MCQ questions for a student."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Weekly planner study tasks for a student."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Completed study material chapters for a student."
+    },
+    "/users/{userId}/tutorChats/{chatId}": {
+      "schema": { "$ref": "#/entities/TutorChatSession" },
+      "description": "Saved AI Personal Tutor chat sessions with pin-to-top priority."
+    },
+    "/users/{userId}/tutorChats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorSavedMessage" },
+      "description": "Messages belonging to a saved AI Personal Tutor chat session."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamCatalogItem" },
+      "description": "Published government exam catalog managed by admins."
+    },
+    "/study_materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterialItem" },
+      "description": "Published subject study chapters managed by admins."
+    },
+    "/mock_tests/{testId}": {
+      "schema": { "$ref": "#/entities/MockTestItem" },
+      "description": "Published mock tests managed by admins."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionItem" },
+      "description": "Published MCQs and previous year questions managed by admins."
+    },
+    "/current_affairs/{articleId}": {
+      "schema": { "$ref": "#/entities/CurrentAffairsItem" },
+      "description": "Published daily current affairs articles and quizzes managed by admins."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Published official government exam notifications managed by admins."
+    }
+  }
+}
